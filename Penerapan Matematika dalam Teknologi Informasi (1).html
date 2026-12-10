@@ -1,0 +1,647 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
+<title>Penerapan Matematika dalam Teknologi Informasi</title>
+<meta name="claude:search" content="Website materi kuliah tentang penerapan matematika dalam teknologi informasi: sistem bilangan biner, oktal, heksadesimal, matematika diskret, aljabar linear, kalkulus, statistika, kriptografi, dan teori informasi. Pengunjung bisa membalik 8 bit untuk melihat nilai desimal, heksadesimal, dan karakter ASCII secara langsung, lalu membaca materi lengkap dengan rumus matematika. Tampilan bernuansa papan sirkuit biru dengan daftar isi samping.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Literata:opsz,wght@7..72,400;7..72,600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}};</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<style>
+:root{--bg:#EEF2FB;--card:#FFFFFF;--ink:#1A2340;--soft:#55607E;--blue:#2F5BEA;--amber:#F2A541;--teal:#0E8F84;--line:#D5DDF0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1530;--card:#18204A;--ink:#E6EBFA;--soft:#A3AECF;--blue:#7C9BFF;--amber:#F6BB63;--teal:#3CC7B8;--line:#2B3670;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1530;--card:#18204A;--ink:#E6EBFA;--soft:#A3AECF;--blue:#7C9BFF;--amber:#F6BB63;--teal:#3CC7B8;--line:#2B3670;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Literata,Georgia,serif}
+h1,h2,h3,.nav,.bits,th,.who{font-family:Sora,system-ui,sans-serif}
+.hero{background:linear-gradient(135deg,#1B2A78,#2F5BEA);color:#fff;padding:56px 6vw 48px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px}
+.hero>*{position:relative;max-width:1000px}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin:0 0 12px;font-weight:800;letter-spacing:-.02em}
+.hero p{max-width:640px;opacity:.9;margin:0 0 22px}
+.who{display:inline-block;background:rgba(255,255,255,.14);border-radius:10px;padding:8px 14px;font-size:.9rem;margin-bottom:28px}
+.bits{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bit{width:48px;height:60px;border-radius:8px;border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:600 1.6rem 'JetBrains Mono',monospace;cursor:pointer;transition:background .15s}
+.bit[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#1A2340}
+.bit small{display:block;font-size:.6rem;opacity:.75}
+.out{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px;font-size:.95rem}.out b{font:600 1.3rem 'JetBrains Mono',monospace;display:block}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;max-width:1180px;margin:0 auto;padding:36px 4vw}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;max-height:100vh;overflow:auto;padding:12px 0;font-size:.86rem}
+.nav a{display:flex;gap:10px;padding:7px 10px;border-radius:8px;color:var(--soft);text-decoration:none;line-height:1.35}
+.nav a b{color:var(--blue);min-width:20px}.nav a:hover,.nav a.on{background:var(--card);color:var(--ink)}
+main{min-width:0;max-width:760px}
+section{margin-bottom:56px}
+h2{font-size:1.7rem;line-height:1.25;margin:0 0 18px;display:flex;gap:14px;align-items:baseline}
+h2 .n{color:#fff;background:var(--blue);border-radius:10px;padding:2px 12px;font-size:1.1rem}
+h3{font-size:1.15rem;margin:34px 0 10px;color:var(--blue)}h3 .n{color:var(--teal)}
+.eq{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:12px;padding:14px 18px;margin:18px 0;overflow-x:auto}
+.eq p{margin:4px 0}.eq p:last-child{font-size:.88rem;color:var(--soft);font-style:italic;text-align:center}
+.note{background:var(--card);border-left:4px solid var(--teal);border-radius:12px;padding:16px 20px;margin:20px 0}
+.tw{overflow-x:auto;margin:18px 0;border-radius:12px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;background:var(--card)}
+th{background:#1B2A78;color:#fff;text-align:left;padding:10px 12px;font-size:.85rem}td{padding:8px 12px;border-top:1px solid var(--line);vertical-align:top}
+li{margin-bottom:8px}strong{color:var(--blue)}
+.tg{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));border:0;border-radius:50%;width:46px;height:46px;background:var(--blue);color:#fff;font-size:1.2rem;cursor:pointer}
+footer{text-align:center;color:var(--soft);font-size:.85rem;padding:30px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}.nav{position:static;max-height:none;display:none}.bit{width:38px;height:52px;font-size:1.3rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="hero">
+<h1>Penerapan Matematika dalam Teknologi Informasi</h1>
+<div class="who">Miseri Aprilina Cordiaz Zebua · NIM 232601049</div>
+<p>Semua data di komputer adalah deretan 0 dan 1. Klik bit di bawah ini untuk melihat bagaimana satu byte dibaca sebagai angka, heksadesimal, dan huruf.</p>
+<div class="bits" id="bits"></div>
+<div class="out"><span>Desimal<b id="d">0</b></span><span>Heksadesimal<b id="h">00</b></span><span>Oktal<b id="o">0</b></span><span>Karakter ASCII<b id="c">–</b></span></div>
+</header>
+<div class="wrap"><nav class="nav" id="nav"><a href="#b1"><b>1</b>Pendahuluan: Matematika sebagai Fondasi Komputasi</a><a href="#b2"><b>2</b>Sistem Bilangan dan Representasi Data Digital</a><a href="#b3"><b>3</b>Matematika Diskret: Tulang Punggung Ilmu Komputer</a><a href="#b4"><b>4</b>Aljabar Linear: Bahasa Data Multidimensi &amp; Grafika</a><a href="#b5"><b>5</b>Kalkulus dan Optimasi Numerik</a><a href="#b6"><b>6</b>Probabilitas dan Statistika: Mengelola Ketidakpastian</a><a href="#b7"><b>7</b>Teori Bilangan dan Aljabar Abstrak: Pilar Keamanan Siber</a><a href="#b8"><b>8</b>Teori Informasi, Basis Data, dan Jaringan Komputer</a><a href="#b9"><b>9</b>Ringkasan Pemetaan Cabang Matematika dan Aplikasi TI</a><a href="#b10"><b>10</b>Penutup dan Panduan Belajar Bertahap</a></nav><main><section id="b1"><h2><span class="n">1</span>Pendahuluan: Matematika sebagai Fondasi Komputasi</h2>
+<p>Teknologi Informasi (TI) pada hakikatnya adalah ilmu tentang pemrosesan, penyimpanan, transmisi, dan pengamanan informasi secara otomatis menggunakan mesin komputasi. Di balik antarmuka aplikasi modern, permainan video beresolusi tinggi, transaksi perbankan digital, hingga model kecerdasan buatan generatif, terdapat struktur abstrak yang dibangun sepenuhnya di atas prinsip-prinsip matematika.</p>
+<p>Komputer digital bekerja menggunakan logika biner (0 dan 1) yang merupakan wujud langsung dari aljabar Boolean. Namun, agar perangkat lunak dapat berjalan cepat pada jutaan pengguna secara bersamaan, menjaga kerahasiaan data dari peretas, atau mengenali wajah manusia dari sebuah gambar, diperlukan berbagai cabang matematika tingkat lanjut.</p>
+<div class="note"><p><strong>Inti Keterkaitan Matematika &amp; TI:</strong></p>
+<p>Matematika menyediakan bahasa formal untuk memodelkan masalah dunia nyata menjadi representasi simbolik yang dapat dieksekusi oleh mesin, sekaligus menyediakan alat ukur untuk membuktikan kebenaran, keamanan, dan efisiensi suatu solusi komputasi.</p></div>
+</section><section id="b2"><h2><span class="n">2</span>Sistem Bilangan dan Representasi Data Digital</h2>
+<p>Sebelum masuk ke cabang matematika tingkat lanjut, kita perlu memahami cara komputer ‘melihat’ data. Seluruh informasi di dalam komputer—angka, huruf, gambar, suara, video, hingga alamat jaringan—pada akhirnya disimpan sebagai deretan bit, yaitu digit biner yang hanya bernilai 0 atau 1. Secara fisik, bit diwujudkan sebagai dua keadaan listrik yang mudah dibedakan: tegangan rendah (0) dan tegangan tinggi (1) pada transistor.</p>
+<p>Karena deretan bit sangat panjang dan sulit dibaca manusia, para pemrogram juga menggunakan sistem bilangan oktal (basis 8) dan heksadesimal (basis 16) sebagai ‘singkatan’ dari bilangan biner. Bab ini membahas sistem bilangan, konversi antarbasis, aritmetika biner, serta berbagai penerapannya dalam Teknologi Informasi.</p>
+<h3><span class="n">2.1</span> Konsep Basis Bilangan dan Nilai Posisi</h3>
+<p>Sistem bilangan posisional adalah sistem di mana nilai suatu digit bergantung pada posisinya. Setiap posisi mewakili pangkat dari basis b. Bilangan dengan digit dₙ₋₁ … d₁d₀ dalam basis b memiliki nilai desimal:</p>
+<div class="eq"><p><span class="math display">\[N\  = \ \sum_{i = 0}^{n - 1}{d_{i}\  \cdot \ b^{i}}\]</span></p>
+<p><span class="math display">\[1011_{2}\  = \ 1 \cdot 2^{3}\  + \ 0 \cdot 2^{2}\  + \ 1 \cdot 2^{1}\  + \ 1 \cdot 2^{0}\  = \ 8\  + \ 0\  + \ 2\  + \ 1\  = \ 11_{10}\]</span></p>
+<p><em>Rumus umum nilai posisi dan contoh konversi bilangan biner 1011 ke desimal</em></p></div>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 9%" />
+<col style="width: 24%" />
+<col style="width: 43%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Sistem Bilangan</strong></th>
+<th><strong>Basis</strong></th>
+<th><strong>Digit yang Digunakan</strong></th>
+<th><strong>Penggunaan di TI</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Biner</strong></td>
+<td>2</td>
+<td>0, 1</td>
+<td>Bahasa dasar prosesor, memori, dan rangkaian digital</td>
+</tr>
+<tr class="even">
+<td><strong>Oktal</strong></td>
+<td>8</td>
+<td>0 – 7</td>
+<td>Hak akses file Linux/Unix (contoh: chmod 755)</td>
+</tr>
+<tr class="odd">
+<td><strong>Desimal</strong></td>
+<td>10</td>
+<td>0 – 9</td>
+<td>Antarmuka dengan manusia (input/output angka)</td>
+</tr>
+<tr class="even">
+<td><strong>Heksadesimal</strong></td>
+<td>16</td>
+<td>0 – 9, A – F</td>
+<td>Alamat memori, kode warna web, alamat MAC, IPv6, debugging</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tabel berikut menunjukkan kesetaraan 16 bilangan pertama pada keempat sistem bilangan. Perhatikan bahwa satu digit heksadesimal selalu setara dengan tepat 4 bit (1 nibble), dan satu digit oktal setara dengan 3 bit.</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Desimal</strong></th>
+<th><strong>Biner (4 bit)</strong></th>
+<th><strong>Oktal</strong></th>
+<th><strong>Heksadesimal</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>0</strong></td>
+<td>0000</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><strong>1</strong></td>
+<td>0001</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><strong>2</strong></td>
+<td>0010</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td><strong>3</strong></td>
+<td>0011</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td><strong>4</strong></td>
+<td>0100</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td><strong>5</strong></td>
+<td>0101</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td><strong>6</strong></td>
+<td>0110</td>
+<td>6</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td><strong>7</strong></td>
+<td>0111</td>
+<td>7</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td><strong>8</strong></td>
+<td>1000</td>
+<td>10</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td><strong>9</strong></td>
+<td>1001</td>
+<td>11</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td><strong>10</strong></td>
+<td>1010</td>
+<td>12</td>
+<td>A</td>
+</tr>
+<tr class="even">
+<td><strong>11</strong></td>
+<td>1011</td>
+<td>13</td>
+<td>B</td>
+</tr>
+<tr class="odd">
+<td><strong>12</strong></td>
+<td>1100</td>
+<td>14</td>
+<td>C</td>
+</tr>
+<tr class="even">
+<td><strong>13</strong></td>
+<td>1101</td>
+<td>15</td>
+<td>D</td>
+</tr>
+<tr class="odd">
+<td><strong>14</strong></td>
+<td>1110</td>
+<td>16</td>
+<td>E</td>
+</tr>
+<tr class="even">
+<td><strong>15</strong></td>
+<td>1111</td>
+<td>17</td>
+<td>F</td>
+</tr>
+</tbody>
+</table></div>
+<h3><span class="n">2.2</span> Konversi Antarbasis Bilangan</h3>
+<ul>
+<li><p><strong>Desimal ke Biner (Pembagian Berulang):</strong> Bagi bilangan desimal dengan 2 secara berulang dan catat sisa pembagiannya. Hasil biner dibaca dari sisa terakhir (paling bawah) ke sisa pertama (paling atas).</p></li>
+</ul>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 28%" />
+<col style="width: 25%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Langkah</strong></th>
+<th><strong>Pembagian</strong></th>
+<th><strong>Hasil Bagi</strong></th>
+<th><strong>Sisa</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1</strong></td>
+<td>45 ÷ 2</td>
+<td>22</td>
+<td>1 (LSB)</td>
+</tr>
+<tr class="even">
+<td><strong>2</strong></td>
+<td>22 ÷ 2</td>
+<td>11</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td><strong>3</strong></td>
+<td>11 ÷ 2</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><strong>4</strong></td>
+<td>5 ÷ 2</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><strong>5</strong></td>
+<td>2 ÷ 2</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><strong>6</strong></td>
+<td>1 ÷ 2</td>
+<td>0</td>
+<td>1 (MSB)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><p><strong>Biner ke Heksadesimal dan Oktal (Pengelompokan Bit):</strong> Kelompokkan bit dari kanan: per 4 bit untuk heksadesimal dan per 3 bit untuk oktal, lalu ganti setiap kelompok dengan digit yang sesuai. Cara ini sangat cepat karena 16 = 2⁴ dan 8 = 2³.</p></li>
+</ul>
+<div class="eq"><p><span class="math display">\[45_{10}\  = \ 101101_{2}\  = \ 55_{8}\  = \ {2D}_{16}\]</span></p>
+<p><span class="math display">\[{1101\ 0110}_{2}\  = \ {D6}_{16}\  = \ 13 \cdot 16^{1}\  + \ 6 \cdot 16^{0}\  = \ 214_{10}\]</span></p>
+<p><em>Contoh konversi desimal–biner–oktal–heksadesimal dengan pengelompokan bit</em></p></div>
+<ul>
+<li><p><strong>Penerapan Nyata – Hak Akses Linux:</strong> Perintah chmod 755 berarti 111 101 101 dalam biner: pemilik mendapat rwx (baca, tulis, eksekusi), sedangkan grup dan pengguna lain mendapat r-x. Setiap digit oktal mewakili tepat 3 bit izin.</p></li>
+</ul>
+<h3><span class="n">2.3</span> Aritmetika Biner dan Rangkaian Penjumlah (Adder)</h3>
+<p>Operasi aritmetika di dalam ALU (Arithmetic Logic Unit) prosesor dilakukan langsung dalam biner. Aturan penjumlahan biner sangat sederhana sehingga mudah diwujudkan dengan gerbang logika:</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>A</strong></th>
+<th><strong>B</strong></th>
+<th><strong>Hasil (Sum)</strong></th>
+<th><strong>Simpanan (Carry)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>0</strong></td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><strong>0</strong></td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td><strong>1</strong></td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><strong>1</strong></td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Contoh: 1011₂ (11) + 0110₂ (6) = 10001₂ (17). Pola tabel di atas persis sama dengan gerbang XOR (untuk Sum) dan AND (untuk Carry), sehingga rangkaian half adder dan full adder dirumuskan sebagai:</p>
+<div class="eq"><p><span class="math display">\[Half\ Adder:\ \ S\  = \ A\  \oplus \ B,\ \ \ \ C\  = \ A\  \cdot \ B\]</span></p>
+<p><span class="math display">\[Full\ Adder:\ \ S\  = \ A\  \oplus \ B\  \oplus \ C_{in},\ \ \ \ C_{out}\  = \ A \cdot B\  + \ C_{in}\  \cdot \ (A\  \oplus \ B)\]</span></p>
+<p><em>Persamaan Boolean half adder dan full adder sebagai komponen dasar ALU pada CPU</em></p></div>
+<p>Dengan merangkai 32 atau 64 full adder secara berantai (ripple-carry adder), prosesor modern mampu menjumlahkan bilangan 32-bit atau 64-bit dalam satu siklus clock. Perkalian dalam biner juga dapat dilakukan dengan operasi geser (shift): menggeser bit ke kiri sebanyak k posisi sama dengan mengalikan bilangan dengan 2ᵏ.</p>
+<h3><span class="n">2.4</span> Bilangan Bertanda dan Komplemen Dua (Two’s Complement)</h3>
+<p>Komputer membutuhkan cara untuk menyimpan bilangan negatif. Metode yang dipakai hampir semua prosesor adalah komplemen dua: balikkan semua bit (komplemen satu), lalu tambahkan 1. Bit paling kiri (MSB) berfungsi sebagai bit tanda: 0 untuk positif dan 1 untuk negatif.</p>
+<div class="eq"><p><span class="math display">\[- x\  = \ \overline{x}\  + \ 1\]</span></p>
+<p><span class="math display">\[+ 5\  = \ 00000101_{2}\ \  \rightarrow \ \ 11111010_{2}\  + \ 1\  = \ 11111011_{2}\  = \  - 5\]</span></p>
+<p><span class="math display">\[Rentang\ n - bit:\ \ \  - 2^{n - 1}\ \  \leq \ \ x\ \  \leq \ \ 2^{n - 1}\  - \ 1\]</span></p>
+<p><em>Komplemen dua beserta contoh −5 dalam 8 bit dan rentang nilai bilangan bertanda n-bit</em></p></div>
+<ul>
+<li><p><strong>Integer Overflow:</strong> Variabel int 8-bit hanya mampu menyimpan −128 sampai 127. Jika 127 ditambah 1, hasilnya ‘melompat’ menjadi −128. Bug overflow seperti ini pernah menyebabkan kegagalan roket Ariane 5 (1996) dan menjadi celah keamanan perangkat lunak yang umum.</p></li>
+<li><p><strong>Keuntungan Komplemen Dua:</strong> Pengurangan A − B cukup dihitung sebagai A + (−B), sehingga CPU tidak memerlukan rangkaian pengurang terpisah—cukup memakai rangkaian penjumlah yang sama.</p></li>
+</ul>
+<h3><span class="n">2.5</span> Bilangan Pecahan: Floating Point IEEE 754</h3>
+<p>Bilangan desimal seperti 3,14 atau 0,001 disimpan menggunakan standar IEEE 754, yang mirip notasi ilmiah dalam basis 2. Format presisi tunggal (float, 32 bit) terdiri atas 1 bit tanda s, 8 bit eksponen E, dan 23 bit mantisa M:</p>
+<div class="eq"><p><span class="math display">\[V\  = \ ( - 1)^{s}\  \times \ 1,M\  \times \ 2^{E\  - \ 127}\]</span></p>
+<p><span class="math display">\[- 6,5\  = \  - {110,1}_{2}\  = \  - 1,101\  \times \ 2^{2}\ \  \rightarrow \ \ s\  = \ 1,\ \ E\  = \ 129\  = \ 10000001_{2}\]</span></p>
+<p><em>Rumus nilai floating point IEEE 754 presisi tunggal (bias eksponen = 127) beserta contoh</em></p></div>
+<div class="note"><p><strong>Mengapa 0,1 + 0,2 ≠ 0,3 di Komputer?</strong></p>
+<p>Bilangan 0,1 dalam biner adalah pecahan berulang tak berhingga (0,000110011001100…₂), sama seperti 1/3 = 0,333… dalam desimal. Karena jumlah bit terbatas, terjadi galat pembulatan sehingga JavaScript atau Python menghasilkan 0,30000000000000004. Itulah sebabnya aplikasi keuangan menyimpan uang dalam satuan bilangan bulat (misalnya sen/rupiah) atau tipe data desimal khusus.</p></div>
+<h3><span class="n">2.6</span> Satuan Data dan Kapasitas Penyimpanan</h3>
+<p>Dengan n bit, komputer dapat membentuk 2ⁿ kombinasi berbeda. Inilah alasan kapasitas memori, warna, dan alamat selalu berupa pangkat dua.</p>
+<div class="eq"><p><span class="math display">\[Jumlah\ kombinasi\  = \ 2^{n}\]</span></p>
+<p><span class="math display">\[1\ KiB\  = \ 2^{10}\  = \ 1.024\ byte,\ \ \ \ \ 1\ MiB\  = \ 2^{20}\ byte,\ \ \ \ \ 1\ GiB\  = \ 2^{30}\ byte\]</span></p>
+<p><em>Hubungan jumlah bit dengan banyaknya kombinasi dan satuan kapasitas biner (IEC)</em></p></div>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 26%" />
+<col style="width: 44%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Satuan</strong></th>
+<th><strong>Ukuran</strong></th>
+<th><strong>Contoh Penerapan</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Bit</strong></td>
+<td>0 atau 1</td>
+<td>Satu saklar/flag benar–salah (boolean)</td>
+</tr>
+<tr class="even">
+<td><strong>Nibble</strong></td>
+<td>4 bit</td>
+<td>Satu digit heksadesimal</td>
+</tr>
+<tr class="odd">
+<td><strong>Byte</strong></td>
+<td>8 bit (256 nilai)</td>
+<td>Satu karakter ASCII, satu kanal warna RGB</td>
+</tr>
+<tr class="even">
+<td><strong>Kilobyte (KB / KiB)</strong></td>
+<td>10³ / 2¹⁰ byte</td>
+<td>Dokumen teks sederhana</td>
+</tr>
+<tr class="odd">
+<td><strong>Megabyte (MB / MiB)</strong></td>
+<td>10⁶ / 2²⁰ byte</td>
+<td>Foto atau lagu MP3</td>
+</tr>
+<tr class="even">
+<td><strong>Gigabyte (GB / GiB)</strong></td>
+<td>10⁹ / 2³⁰ byte</td>
+<td>Kapasitas RAM, film, kuota internet</td>
+</tr>
+<tr class="odd">
+<td><strong>Terabyte (TB / TiB)</strong></td>
+<td>10¹² / 2⁴⁰ byte</td>
+<td>Kapasitas harddisk/SSD</td>
+</tr>
+</tbody>
+</table></div>
+<p>Perbedaan KB (desimal, 1.000) dan KiB (biner, 1.024) menjelaskan mengapa harddisk berlabel 1 TB hanya terbaca sekitar 931 GiB di sistem operasi. Selain itu, kecepatan internet diukur dalam bit per detik (Mbps), sedangkan ukuran file dalam byte, sehingga koneksi 80 Mbps setara dengan unduhan maksimal sekitar 10 MB/detik (80 ÷ 8).</p>
+<h3><span class="n">2.7</span> Pengodean Karakter: ASCII dan Unicode</h3>
+<p>Huruf dan simbol yang kita ketik disimpan sebagai bilangan biner melalui tabel pengodean. ASCII menggunakan 7 bit (128 karakter), sedangkan Unicode dengan pengodean UTF-8 menggunakan 1 hingga 4 byte sehingga mampu menampung lebih dari satu juta karakter, termasuk aksara daerah dan emoji.</p>
+<div class="eq"><p><span class="math display">\[&#39;A&#39;\  = \ 65_{10}\  = \ 01000001_{2}\  = \ 41_{16},\ \ \ \ \ \ \ \ &#39;a&#39;\  = \ 97_{10}\  = \ 01100001_{2}\]</span></p>
+<p><span class="math display">\[&#39;a&#39;\  - \ &#39;A&#39;\  = \ 97\  - \ 65\  = \ 32\  = \ 2^{5}\]</span></p>
+<p><em>Representasi karakter dalam ASCII; huruf besar dan kecil hanya berbeda pada bit ke-5</em></p></div>
+<p>Karena selisih huruf besar dan kecil tepat 32 (satu bit), pemrogram dapat mengubah huruf kecil menjadi kapital hanya dengan mematikan bit tersebut menggunakan operasi bitwise AND—jauh lebih cepat daripada mencari di tabel.</p>
+<h3><span class="n">2.8</span> Operasi Bitwise dan Pengalamatan Jaringan (IPv4 &amp; Subnetting)</h3>
+<p>Operasi bitwise (AND, OR, XOR, NOT, shift) bekerja pada setiap bit secara langsung dan banyak dipakai dalam jaringan komputer, enkripsi, grafika, dan pemrograman sistem. Alamat IPv4 adalah bilangan 32 bit yang ditulis dalam 4 oktet desimal. Router menentukan alamat jaringan dengan meng-AND-kan alamat IP dengan subnet mask:</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 21%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Komponen</strong></th>
+<th><strong>Desimal</strong></th>
+<th><strong>Biner</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Alamat IP</strong></td>
+<td>192.168.1.130</td>
+<td>11000000.10101000.00000001.10000010</td>
+</tr>
+<tr class="even">
+<td><strong>Subnet Mask (/26)</strong></td>
+<td>255.255.255.192</td>
+<td>11111111.11111111.11111111.11000000</td>
+</tr>
+<tr class="odd">
+<td><strong>Alamat Jaringan (IP AND Mask)</strong></td>
+<td>192.168.1.128</td>
+<td>11000000.10101000.00000001.10000000</td>
+</tr>
+</tbody>
+</table></div>
+<div class="eq"><p><span class="math display">\[Alamat\ Jaringan\  = \ IP\  \land \ Mask,\ \ \ \ \ \ \ \ \ \ Jumlah\ host\  = \ 2^{32\  - \ p}\  - \ 2\]</span></p>
+<p><span class="math display">\[Untuk\ /26:\ \ \ 2^{32\  - \ 26}\  - \ 2\  = \ 2^{6}\  - \ 2\  = \ 62\ host\]</span></p>
+<p><em>Perhitungan alamat jaringan dan jumlah host yang dapat dipakai pada subnetting IPv4 (p = panjang prefiks)</em></p></div>
+<ul>
+<li><p><strong>Keterbatasan IPv4 &amp; IPv6:</strong> IPv4 hanya menyediakan 2³² ≈ 4,3 miliar alamat yang kini sudah habis. IPv6 menggunakan 128 bit (2¹²⁸ ≈ 3,4 × 10³⁸ alamat) dan ditulis dalam heksadesimal, misalnya 2001:0db8:85a3::8a2e:0370:7334.</p></li>
+<li><p><strong>Bit Flag &amp; Masking:</strong> Sistem operasi menyimpan banyak status (izin file, pengaturan perangkat) dalam satu bilangan; setiap bit adalah satu saklar yang dicek dengan AND, dinyalakan dengan OR, dan dibalik dengan XOR.</p></li>
+</ul>
+<h3><span class="n">2.9</span> Deteksi Kesalahan Data: Bit Paritas dan Checksum</h3>
+<p>Selama transmisi melalui kabel atau sinyal nirkabel, bit dapat berubah akibat gangguan (noise). Cara paling sederhana untuk mendeteksinya adalah bit paritas, yaitu bit tambahan hasil XOR seluruh bit data sehingga total bit bernilai 1 selalu genap:</p>
+<div class="eq"><p><span class="math display">\[p\  = \ b_{1}\  \oplus \ b_{2}\  \oplus \ \ldots\  \oplus \ b_{n}\]</span></p>
+<p><span class="math display">\[Data\ 1011001\ \  \rightarrow \ \ p\  = \ 1 \oplus 0 \oplus 1 \oplus 1 \oplus 0 \oplus 0 \oplus 1\  = \ 0\ \  \rightarrow \ \ dikirim\ 10110010\]</span></p>
+<p><em>Perhitungan bit paritas genap untuk deteksi kesalahan satu bit</em></p></div>
+<p>Metode yang lebih canggih seperti Kode Hamming mampu mendeteksi sekaligus memperbaiki kesalahan (dipakai pada RAM ECC server), sedangkan CRC (Cyclic Redundancy Check) yang berbasis pembagian polinomial biner digunakan pada Ethernet, Wi-Fi, file ZIP, dan PNG. Checksum juga dipakai saat mengunduh file untuk memastikan file tidak rusak atau dimodifikasi.</p>
+<h3><span class="n">2.10</span> Representasi Warna dan Citra Digital</h3>
+<p>Setiap piksel pada layar tersusun dari tiga kanal warna: merah (R), hijau (G), dan biru (B), masing-masing 8 bit (0–255). Kode warna web seperti #FF5733 tidak lain adalah tiga bilangan heksadesimal: FF = 255, 57 = 87, dan 33 = 51.</p>
+<div class="eq"><p><span class="math display">\[Nilai\ Warna\  = \ R\  \cdot \ 2^{16}\  + \ G\  \cdot \ 2^{8}\  + \ B\]</span></p>
+<p><span class="math display">\[Total\ warna\ 24 - bit\  = \ 2^{24}\  = \ 256^{3}\  = \ 16.777.216\ warna\]</span></p>
+<p><em>Penggabungan tiga kanal RGB 8-bit menjadi satu nilai warna 24-bit (True Color)</em></p></div>
+<p>Dari sini pula ukuran citra dapat dihitung: foto Full HD 1920 × 1080 piksel dengan 24 bit per piksel tanpa kompresi membutuhkan 1920 × 1080 × 3 byte ≈ 6,2 MB. Kompresi JPEG dan PNG (lihat Teori Informasi pada Bab 8) mengecilkan ukuran tersebut berkali-kali lipat.</p>
+<div class="note"><p><strong>Rangkuman Bab Sistem Bilangan:</strong></p>
+<p>Sistem bilangan biner adalah ‘bahasa ibu’ komputer. Konversi basis, aritmetika biner, komplemen dua, floating point, pengodean karakter, operasi bitwise, subnetting, bit paritas, dan kode warna RGB semuanya merupakan penerapan langsung konsep nilai posisi dan pangkat dua. Memahami bab ini akan memudahkan mempelajari arsitektur komputer, pemrograman, dan jaringan.</p></div>
+</section><section id="b3"><h2><span class="n">3</span>Matematika Diskret: Tulang Punggung Ilmu Komputer</h2>
+<p>Matematika diskret mempelajari objek-objek yang terpisah dan dapat dicacah (countable), seperti bilangan bulat, graf, dan pernyataan logika. Karena komputer menyimpan data dalam bit-bit diskret, cabang ini menjadi landasan utama perancangan perangkat keras maupun algoritma.</p>
+<h3><span class="n">3.1</span> Logika Proposisional dan Aljabar Boolean</h3>
+<ul>
+<li><p><strong>Rangkaian Digital &amp; Prosesor:</strong> Gerbang logika (AND, OR, NOT, XOR, NAND) pada tingkat perangkat keras (CPU/GPU) dirancang menggunakan penyederhanaan ekspresi Boolean untuk meminimalkan jumlah transistor dan konsumsi daya.</p></li>
+<li><p><strong>Hukum De Morgan &amp; Verifikasi Formal:</strong> Pernyataan kondisional dalam bahasa pemrograman maupun pembuktian kebenaran perangkat lunak kritis bergantung pada ekuivalensi logika:</p></li>
+</ul>
+<div class="eq"><p><span class="math display">\[\neg(P\  \land \ Q)\  \equiv \ (\neg P)\  \vee \ (\neg Q)\ \ \ \ \ dan\ \ \ \ \ \neg(P\  \vee \ Q)\  \equiv \ (\neg P)\  \land \ (\neg Q)\]</span></p>
+<p><em>Hukum De Morgan pada Aljabar Boolean dan Logika Proposisional</em></p></div>
+<h3><span class="n">3.2</span> Teori Graf (Graph Theory)</h3>
+<p>Graf dimodelkan sebagai pasangan himpunan G = (V, E), di mana V adalah himpunan simpul (vertex) dan E adalah himpunan sisi (edge) yang menghubungkan antar-simpul.</p>
+<ul>
+<li><p><strong>Sistem Navigasi &amp; Peta Digital:</strong> Algoritma Dijkstra mencari jarak terpendek d(v) dari titik awal ke setiap persimpangan dengan fungsi relaksasi berbobot w(u, v):</p></li>
+</ul>
+<div class="eq"><p><span class="math display">\[d(v)\  = \ \min\left( d(v),\ \ d(u)\  + \ w(u,\ v) \right)\]</span></p>
+<p><em>Persamaan relaksasi lintasan terpendek pada Algoritma Dijkstra</em></p></div>
+<ul>
+<li><p><strong>Media Sosial &amp; Perutean Internet:</strong> Jejaring pertemanan dan protokol perutean jaringan seperti OSPF memanfaatkan teori graf untuk menentukan jalur pengiriman paket data paling efisien antar-router.</p></li>
+</ul>
+<h3><span class="n">3.3</span> Kombinatorika dan Analisis Kompleksitas Algoritma</h3>
+<p>Kombinatorika digunakan untuk menghitung ruang kemungkinan sandi terhadap serangan brute-force, sementara laju pertumbuhan waktu eksekusi algoritma diukur menggunakan notasi asimtotik Big-O:</p>
+<div class="eq"><p><span class="math display">\[O(1)\  &lt; \ O\left( \log_{2}\ n \right)\  &lt; \ O(n)\  &lt; \ O(n\ log\ n)\  &lt; \ O\left( n^{2} \right)\  &lt; \ O\left( 2^{n} \right)\]</span></p>
+<p><em>Hierarki kelas kompleksitas waktu asimtotik dari konstan hingga eksponensial</em></p></div>
+</section><section id="b4"><h2><span class="n">4</span>Aljabar Linear: Bahasa Data Multidimensi &amp; Grafika</h2>
+<p>Aljabar linear mempelajari vektor, matriks, ruang vektor, dan transformasi linear. Hampir semua bentuk data modern—gambar digital, audio, teks, hingga parameter model AI—direpresentasikan sebagai matriks atau tensor.</p>
+<h3><span class="n">4.1</span> Kecerdasan Buatan dan Deep Learning</h3>
+<ul>
+<li><p><strong>Kesamaan Kosinus (Cosine Similarity):</strong> Dalam pemrosesan bahasa alami (NLP) dan mesin pencari vektor, kemiripan makna antara dua vektor embedding A dan B dihitung melalui perkalian titik:</p></li>
+</ul>
+<div class="eq"><p><span class="math display">\[\cos(\theta)\  = \ \frac{A\  \cdot \ B}{\| A\|\ \| B\|}\  = \ \frac{\sum_{i = 1}^{n}{A_{i}B_{i}}}{\sqrt{\sum_{i = 1}^{n}{A_{i}}^{2}}\  \cdot \ \sqrt{\sum_{i = 1}^{n}{B_{i}}^{2}}}\]</span></p>
+<p><em>Formula Cosine Similarity untuk mengukur kedekatan semantik antar-vektor fitur</em></p></div>
+<ul>
+<li><p><strong>Lapisan Jaringan Saraf Tiruan (Neural Networks):</strong> Proses maju (forward propagation) pada setiap lapisan jaringan saraf merupakan transformasi afin matriks bobot W terhadap vektor input x ditambah bias b, lalu dikenai fungsi aktivasi non-linear σ:</p></li>
+</ul>
+<div class="eq"><p><span class="math display">\[y\  = \ \sigma(W\  \cdot \ x\  + \ b)\]</span></p>
+<p><em>Persamaan dasar propagasi maju pada satu lapisan jaringan saraf tiruan</em></p></div>
+<h3><span class="n">4.2</span> Grafika Komputer 3D dan Visi Komputer</h3>
+<p>Rotasi titik koordinat 2D/3D pada mesin gim (seperti Unity atau Unreal Engine) maupun pemrosesan citra dilakukan menggunakan perkalian matriks transformasi:</p>
+<div class="eq"><p><span class="math display">\[\begin{bmatrix}
+x\prime \\
+y\prime
+\end{bmatrix}\  = \ \begin{bmatrix}
+cos\ \theta &amp; - sin\ \theta \\
+sin\ \theta &amp; cos\ \theta
+\end{bmatrix}\ \begin{bmatrix}
+x \\
+y
+\end{bmatrix}\]</span></p>
+<p><em>Transformasi rotasi koordinat dalam grafika komputer menggunakan matriks rotasi</em></p></div>
+<h3><span class="n">4.3</span> Algoritma Pemeringkatan Web (PageRank)</h3>
+<p>Mesin pencari Google memodelkan tautan antar-halaman web sebagai matriks stokastik M dan mencari vektor eigen dominan R untuk menentukan otoritas halaman:</p>
+<div class="eq"><p><span class="math display">\[PR(u)\  = \ \frac{1\  - \ d}{N}\  + \ d\ \sum_{v\  \in \ B_{u}}^{}\frac{PR(v)}{L(v)}\]</span></p>
+<p><em>Persamaan iteratif PageRank: d = damping factor (0,85), N = total halaman, L(v) = jumlah tautan keluar</em></p></div>
+</section><section id="b5"><h2><span class="n">5</span>Kalkulus dan Optimasi Numerik</h2>
+<p>Kalkulus diferensial dan integral berperan vital ketika sistem komputer harus mencari solusi optimal dari jutaan parameter yang berubah secara kontinu.</p>
+<h3><span class="n">5.1</span> Pelatihan Model AI dengan Gradient Descent</h3>
+<p>Saat model AI dilatih, algoritma memperbarui parameter θ ke arah berlawanan dari gradien fungsi kerugian J(θ) menggunakan laju pembelajaran (learning rate) α:</p>
+<div class="eq"><p><span class="math display">\[\theta_{t + 1}\  = \ \theta_{t}\  - \ \alpha\  \cdot \ \nabla_{\theta}J\left( \theta_{t} \right)\]</span></p>
+<p><em>Aturan pembaruan parameter Gradient Descent berbasis turunan parsial multivariabel</em></p></div>
+<h3><span class="n">5.2</span> Pemrosesan Sinyal Digital &amp; Transformasi Fourier</h3>
+<p>Transformasi Fourier mengubah sinyal waktu kontinu f(t) ke domain frekuensi F(ω), yang menjadi dasar kompresi audio MP3, pengenalan suara, serta modulasi jaringan nirkabel Wi-Fi dan 5G:</p>
+<div class="eq"><p><span class="math display">\[F(\omega)\  = \ \int_{- \infty}^{\infty}{f(t)\  \cdot \ e^{- i\omega t}\ dt}\]</span></p>
+<p><em>Transformasi Fourier Kontinu untuk analisis spektrum frekuensi sinyal digital</em></p></div>
+</section><section id="b6"><h2><span class="n">6</span>Probabilitas dan Statistika: Mengelola Ketidakpastian</h2>
+<p>Data dunia nyata selalu mengandung variasi acak dan ketidakpastian. Probabilitas dan statistika memungkinkan sistem TI membuat keputusan cerdas berbasis data.</p>
+<ul>
+<li><p><strong>Klasifikasi &amp; Filter Spam (Teorema Bayes):</strong> Menghitung peluang suatu kejadian A (misalnya email adalah spam) berdasarkan bukti B (kemunculan kata kunci tertentu):</p></li>
+</ul>
+<div class="eq"><p><span class="math display">\[P\left( A\ |\ B \right)\  = \ \frac{P\left( B\ |\ A \right)\  \cdot \ P(A)}{P(B)}\]</span></p>
+<p><em>Teorema Bayes sebagai fondasi algoritma Naive Bayes Classifier dan inferensi probabilistik</em></p></div>
+<ul>
+<li><p><strong>Deteksi Anomali &amp; Uji Hipotesis (Distribusi Normal):</strong> Perbankan memodelkan transaksi normal dengan distribusi Gaussian untuk mendeteksi pencilan (outlier) sebagai indikasi penipuan:</p></li>
+</ul>
+<div class="eq"><p><span class="math display">\[f(x)\  = \ \frac{1}{\sigma\sqrt{2\pi}}\  \cdot \ e^{- \frac{1}{2}\left( \frac{x\  - \ \mu}{\sigma} \right)^{2}}\]</span></p>
+<p><em>Fungsi kepadatan probabilitas Distribusi Normal untuk deteksi anomali dan A/B testing</em></p></div>
+</section><section id="b7"><h2><span class="n">7</span>Teori Bilangan dan Aljabar Abstrak: Pilar Keamanan Siber</h2>
+<p>Protokol keamanan web (HTTPS/TLS), tanda tangan digital, hingga transaksi mata uang kripto dilindungi oleh sifat aritmetika modular dan kurva eliptik.</p>
+<h3><span class="n">7.1</span> Kriptografi Kunci Publik RSA</h3>
+<p>Algoritma RSA menggunakan perkalian dua bilangan prima besar n = p · q, kunci publik e, dan kunci privat d yang memenuhi e · d ≡ 1 (mod φ(n)). Proses enkripsi pesan m menjadi ciphertext c dan dekripsinya dirumuskan sebagai:</p>
+<div class="eq"><p><span class="math display">\[c\  \equiv \ m^{e}\ (mod\ n)\ \ \ \ \ \ \ dan\ \ \ \ \ \ \ m\  \equiv \ c^{d}\ (mod\ n)\]</span></p>
+<p><em>Formulasi eksponensiasi modular untuk enkripsi dan dekripsi algoritma RSA</em></p></div>
+<h3><span class="n">7.2</span> Kriptografi Kurva Eliptik (ECC)</h3>
+<p>ECC beroperasi di atas struktur grup aljabar titik-titik pada kurva eliptik di atas lapangan hingga F_p yang memenuhi persamaan Weierstrass:</p>
+<div class="eq"><p><span class="math display">\[y^{2}\  \equiv \ x^{3}\  + \ ax\  + \ b\ (mod\ p)\]</span></p>
+<p><em>Persamaan kurva eliptik pada kriptografi modern (TLS 1.3, Bitcoin, dan tanda tangan ECDSA)</em></p></div>
+</section><section id="b8"><h2><span class="n">8</span>Teori Informasi, Basis Data, dan Jaringan Komputer</h2>
+<h3><span class="n">8.1</span> Entropi Shannon &amp; Kompresi Data</h3>
+<p>Claude Shannon mendefinisikan entropi H(X) untuk mengukur batas teoretis rata-rata jumlah bit minimum yang diperlukan untuk mengkodekan suatu sumber informasi:</p>
+<div class="eq"><p><span class="math display">\[H(X)\  = \  - \ \sum_{i = 1}^{n}{P\left( x_{i} \right)\ \log_{2}\ P\left( x_{i} \right)}\]</span></p>
+<p><em>Formula Entropi Shannon sebagai dasar algoritma kompresi ZIP, PNG, dan kriptografi</em></p></div>
+<h3><span class="n">8.2</span> Aljabar Relasional pada Basis Data (SQL)</h3>
+<p>Setiap kueri SQL pada sistem basis data relasional (PostgreSQL, MySQL) diterjemahkan ke dalam ekspresi aljabar relasional menggunakan operator proyeksi (π), seleksi (σ), dan gabungan (⋈):</p>
+<div class="eq"><p><span class="math display">\[\pi_{nama,\ email}\left( \sigma_{status = &#39;aktif&#39;}(Pengguna\  \bowtie \ Pesanan) \right)\]</span></p>
+<p><em>Representasi aljabar relasional dari kueri SELECT, WHERE, dan JOIN pada SQL</em></p></div>
+<h3><span class="n">8.3</span> Teori Antrean (Queueing Theory) pada Infrastruktur Cloud</h3>
+<p>Untuk mencegah server mengalami kelebihan beban, teori antrean model M/M/1 menghitung rata-rata waktu tunggu permintaan W berdasarkan laju kedatangan λ dan laju layanan server μ:</p>
+<div class="eq"><p><span class="math display">\[W\  = \ \frac{1}{\mu\  - \ \lambda}\ \ \ \ \ \ \ dengan\ tingkat\ utilisasi\ \ \ \rho\  = \ \frac{\lambda}{\mu}\  &lt; \ 1\]</span></p>
+<p><em>Persamaan waktu respons rata-rata sistem antrean M/M/1 untuk kapasitas server dan load balancing</em></p></div>
+</section><section id="b9"><h2><span class="n">9</span>Ringkasan Pemetaan Cabang Matematika dan Aplikasi TI</h2>
+<p>Tabel berikut merangkum keterkaitan langsung antara cabang matematika, konsep kunci, dan penerapannya di dunia industri Teknologi Informasi:</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Cabang Matematika</strong></th>
+<th><strong>Konsep &amp; Alat Utama</strong></th>
+<th><strong>Contoh Penerapan Nyata di TI</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Sistem Bilangan &amp; Aritmetika Biner</strong></td>
+<td>Basis 2/8/16, Komplemen Dua, IEEE 754, Operasi Bitwise, Paritas</td>
+<td>ALU prosesor, memori &amp; tipe data, ASCII/Unicode, subnetting IP, kode warna RGB, deteksi error</td>
+</tr>
+<tr class="even">
+<td><strong>Matematika Diskret</strong></td>
+<td>Logika Boolean, Teori Graf, Himpunan, Kombinatorika, Big-O</td>
+<td>Desain sirkuit CPU, rute Google Maps, jejaring sosial, analisis kompleksitas algoritma</td>
+</tr>
+<tr class="odd">
+<td><strong>Aljabar Linear</strong></td>
+<td>Vektor, Matriks, Tensor, Nilai Eigen, SVD/PCA</td>
+<td>Deep learning (LLM), grafika 3D &amp; game, pemrosesan citra, algoritma PageRank</td>
+</tr>
+<tr class="even">
+<td><strong>Kalkulus &amp; Optimasi</strong></td>
+<td>Turunan Parsial, Gradien, Integral, Transformasi Fourier</td>
+<td>Pelatihan AI (Gradient Descent), simulasi fisika game, kompresi audio MP3 &amp; sinyal 5G</td>
+</tr>
+<tr class="odd">
+<td><strong>Probabilitas &amp; Statistika</strong></td>
+<td>Teorema Bayes, Distribusi Peluang, Uji Hipotesis, Markov</td>
+<td>Filter spam, deteksi penipuan transaksi, A/B testing produk, kendaraan otonom</td>
+</tr>
+<tr class="even">
+<td><strong>Teori Bilangan &amp; Aljabar</strong></td>
+<td>Bilangan Prima, Aritmetika Modular, Kurva Eliptik</td>
+<td>Enkripsi HTTPS/SSL, RSA, ECC, tanda tangan digital, fungsi hash &amp; blockchain</td>
+</tr>
+<tr class="odd">
+<td><strong>Teori Informasi &amp; Antrean</strong></td>
+<td>Entropi Shannon, Aljabar Relasional, Proses Stokastik</td>
+<td>Kompresi ZIP/PNG, optimasi kueri SQL, manajemen beban server cloud (load balancing)</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="b10"><h2><span class="n">10</span>Penutup dan Panduan Belajar Bertahap</h2>
+<p>Bagi mahasiswa maupun praktisi TI, mempelajari matematika dapat disesuaikan dengan bidang spesialisasi yang ingin ditekuni:</p>
+<ul>
+<li><p><strong>Jalur Rekayasa Perangkat Lunak &amp; Backend:</strong> Fokus pada Matematika Diskret (logika, struktur data, graf, kompleksitas algoritma) dan Aljabar Relasional untuk optimasi basis data.</p></li>
+<li><p><strong>Jalur Data Science &amp; Kecerdasan Buatan (AI):</strong> Kuasai Aljabar Linear, Kalkulus Multivariabel, serta Probabilitas dan Statistika secara mendalam.</p></li>
+<li><p><strong>Jalur Keamanan Siber (Cybersecurity):</strong> Dalami Teori Bilangan, Aritmetika Modular, Aljabar Abstrak, dan Kriptografi.</p></li>
+<li><p><strong>Jalur Pengembangan Game &amp; Grafika:</strong> Perkuat Aljabar Linear (matriks dan vektor 3D), Trigonometri, Geometri Analitik, serta Kalkulus untuk simulasi fisika.</p></li>
+<li><p><strong>Jalur Jaringan Komputer &amp; Arsitektur Sistem:</strong> Kuasai Sistem Bilangan (biner, heksadesimal), operasi bitwise, subnetting IPv4/IPv6, deteksi kesalahan, serta Teori Antrean untuk kapasitas server.</p></li>
+</ul>
+</section></main></div>
+<footer>Disusun oleh Miseri Aprilina Cordiaz Zebua (NIM 232601049)</footer>
+<button class="tg" id="tg" aria-label="Ganti mode terang/gelap">◐</button>
+<script>
+const B=document.getElementById('bits');let v=65;
+for(let i=7;i>=0;i--){const b=document.createElement('button');b.className='bit';b.dataset.i=i;b.innerHTML=`<span>0</span><small>2<sup>${i}</sup></small>`;b.onclick=()=>{v^=1<<i;draw()};B.appendChild(b)}
+function draw(){B.querySelectorAll('.bit').forEach(b=>{const on=(v>>b.dataset.i)&1;b.setAttribute('aria-pressed',!!on);b.firstChild.textContent=on});
+d.textContent=v;h.textContent=v.toString(16).toUpperCase().padStart(2,'0');o.textContent=v.toString(8);c.textContent=v>32&&v<127?`'${String.fromCharCode(v)}'`:'–'}
+draw();
+document.getElementById('tg').onclick=()=>{const r=document.documentElement,dk=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dk?'light':'dark'};
+const links=[...document.querySelectorAll('.nav a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:"-30% 0px -60% 0px"});document.querySelectorAll('main section').forEach(s=>io.observe(s));
+</script></body></html>
